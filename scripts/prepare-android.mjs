@@ -25,7 +25,7 @@ if (!manifest.includes('android.intent.action.SEND_MULTIPLE')) {
                 <data android:mimeType="application/pdf" />
             </intent-filter>`;
   if (!manifest.includes('</activity>')) throw new Error('ไม่พบ activity ใน AndroidManifest.xml');
-  manifest = manifest.replace('</activity>', filters + '\\n        </activity>');
+  manifest = manifest.replace('</activity>', filters + '\n        </activity>');
   await writeFile(manifestPath, manifest);
 }
 await mkdir(dirname(activityPath), { recursive: true });
