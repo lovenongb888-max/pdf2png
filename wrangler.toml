@@ -2,8 +2,8 @@ name = "pdf2png"
 compatibility_date = "2026-12-11"
 pages_build_output_dir = "./dist"
 
-[[d1_databases]]
+[[becac8c2-3367-4dce-b297-a669c0480e86]]
 binding = "DB"
-database_name = "pdf2png-settings"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_name = "pdf2png-db"
+database_id = "becac8c2-3367-4dce-b297-a669c0480e86"
 migrations_dir = "migrations"
