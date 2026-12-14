@@ -50,11 +50,24 @@ jobs:
           npx cap add android
           node scripts/prepare-android.mjs
           npx cap sync android
-      - name: Build debug APK
+      - name: Build debug APK (retry Maven Central rate limits)
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          # Maven Central can temporarily return HTTP 429 in shared CI runners.
+          # Retry with exponential backoff and limit parallel downloads.
+          for attempt in 1 2 3 4; do
+            if ./gradlew --no-daemon --max-workers=2 assembleDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              echo "Gradle build failed after 4 attempts."
+              exit 1
+            fi
+            delay=$((attempt * 30))
+            echo "Gradle dependency resolution failed; retrying in ${delay}s (attempt $((attempt + 1))/4)."
+            sleep "$delay"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: PDF2PNG-debug-apk
