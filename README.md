@@ -9,6 +9,12 @@ A Thai-first, responsive PDF-to-image PWA. PDF pages are rendered in the user's 
 - PWA install prompt and update prompt.
 - Separate `/admin` interface and D1-backed settings API, intended to be protected by Cloudflare Access.
 
+## Android APK
+
+Android CI uses JDK 21 to match the Java source level required by the current Capacitor Android toolchain.
+
+The Android build is generated reproducibly in GitHub Actions. See [Android build instructions](android/README.md). The workflow produces a debug APK artifact after a successful Gradle build. PDF files shared from Android apps are received through Android intents and read from app-private cache; the app appears in the Open with chooser, and the user controls the default-app selection.
+
 ## Local development
 ```bash
 npm install
