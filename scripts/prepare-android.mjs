@@ -39,15 +39,17 @@ await mkdir(`${resDir}/values`, { recursive: true });
 await writeFile(`${resDir}/drawable/ic_launcher_foreground.xml`, `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M31,18 L62,18 L82,38 L82,89 Q82,94 77,94 L31,94 Q26,94 26,89 L26,23 Q26,18 31,18 Z"/>
-    <path android:fillColor="#B9D4FF" android:pathData="M62,18 L62,38 L82,38 Z"/>
-    <path android:fillColor="#E8F1FF" android:pathData="M36,47 L72,47 Q76,47 76,51 L76,73 Q76,77 72,77 L36,77 Q32,77 32,73 L32,51 Q32,47 36,47 Z"/>
-    <path android:fillColor="#2878FF" android:pathData="M41,69 L50,59 L57,65 L63,60 L72,69 L72,72 L41,72 Z"/>
-    <path android:fillColor="#16A36A" android:pathData="M77,73 A14,14 0,1 0,105 73 A14,14 0,1 0,77 73"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M85,71 L97,71 L93,67 L96,64 L104,73 L96,82 L93,79 L97,75 L85,75 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M30,14 L59,14 L80,35 L80,88 Q80,94 74,94 L30,94 Q24,94 24,88 L24,20 Q24,14 30,14 Z"/>
+    <path android:fillColor="#C8DBFF" android:pathData="M59,14 L59,35 L80,35 Z"/>
+    <path android:fillColor="#B7CCF5" android:pathData="M36,48 L68,48" android:strokeWidth="4" android:strokeLineCap="round"/>
+    <path android:fillColor="#B7CCF5" android:pathData="M36,58 L57,58" android:strokeWidth="4" android:strokeLineCap="round"/>
+    <path android:fillColor="#D9E8FF" android:pathData="M35,65 L67,65 Q71,65 71,69 L71,82 L31,82 L31,69 Q31,65 35,65 Z"/>
+    <path android:fillColor="#246BFA" android:pathData="M34,79 L44,69 L51,76 L57,71 L68,82 L34,82 Z"/>
+    <path android:fillColor="#32D69A" android:pathData="M73,77 A15,15 0,1 0,103 77 A15,15 0,1 0,73 77"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M80,75 L96,75 L91,70 L94,67 L104,77 L94,87 L91,84 L96,79 L80,79 Z"/>
 </vector>`);
 await writeFile(`${resDir}/values/ic_launcher_background.xml`, `<?xml version="1.0" encoding="utf-8"?>
-<resources><color name="ic_launcher_background">#155EEF</color></resources>`);
+<resources><color name="ic_launcher_background">#173A9B</color></resources>`);
 const adaptive = `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background"/>
