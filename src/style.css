@@ -46,3 +46,41 @@ main,.panel,.preview-panel,.reader-page,.preview-canvas{min-width:0;max-width:10
   .primary{padding:13px 12px}
 }
 .native-app .install{display:none!important}
+
+
+/* Native safe-area and narrow-screen header protection */
+.native-app {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.native-app .top {
+  position: relative;
+  top: auto;
+  width: 100%;
+  max-width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+.top > * { min-width: 0; }
+.brand > span { min-width: 0; white-space: nowrap; }
+footer {
+  flex-wrap: wrap;
+  align-items: center;
+  text-align: center;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+footer .developer-credit {
+  flex-basis: 100%;
+  margin-top: 5px;
+  color: #7d899d;
+  font-weight: 600;
+  letter-spacing: .15px;
+}
+@media (max-width: 360px) {
+  .native-app .top { padding-left: 8px; padding-right: 8px; }
+  .native-app .brand { gap: 6px; font-size: 16px; }
+  .native-app .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
+}
