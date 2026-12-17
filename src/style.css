@@ -99,3 +99,10 @@ footer .developer-credit {
 .reader-fullscreen-panel .reader-search{margin:8px 0}
 .reader-fullscreen-panel .bookmark-list,.reader-fullscreen-panel .convert-from-reader{display:none}
 @media(max-width:620px){.reader-fullscreen-panel{padding-top:max(6px,env(safe-area-inset-top))!important}.reader-fullscreen-panel .reader-toolbar{gap:5px}.reader-fullscreen-panel .reader-page{height:calc(100dvh - 155px);padding:4px}}
+
+
+/* Fix PDF zoom: preserve the canvas's rendered pixel width and scroll when enlarged */
+.reader-page{display:block;overflow:auto;overscroll-behavior:contain}
+.reader-page canvas{display:block;max-width:none!important;width:auto;height:auto;flex:none;margin:0 auto}
+.reader-fullscreen-panel .reader-page{display:block;overflow:auto;max-width:100%;}
+.reader-fullscreen-panel .reader-page canvas{max-width:none!important;width:auto;height:auto;margin:0 auto}
