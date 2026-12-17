@@ -60,7 +60,7 @@ const foreground = `<?xml version="1.0" encoding="utf-8"?>
 </vector>`;
 await writeFile(`${resDir}/drawable/ic_launcher_foreground.xml`, foreground);
 await writeFile(`${resDir}/values/ic_launcher_background.xml`,
-  `<?xml version="1.0" encoding="utf-8"?>\\n<resources><color name="ic_launcher_background">${background}</color></resources>`);
+  `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">${background}</color></resources>`);
 
 const adaptive = `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
