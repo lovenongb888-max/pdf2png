@@ -84,3 +84,18 @@ footer .developer-credit {
   .native-app .brand { gap: 6px; font-size: 16px; }
   .native-app .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
 }
+
+
+/* Immersive full-screen PDF reader */
+.app.reader-fullscreen{overflow:hidden}
+.app.reader-fullscreen .top{display:none}
+.app.reader-fullscreen main{width:100%;max-width:none;height:100dvh;margin:0;padding:0;overflow:hidden}
+.app.reader-fullscreen main>.mode-tabs,.app.reader-fullscreen main>.hero,.app.reader-fullscreen main>.privacy,.app.reader-fullscreen footer{display:none}
+.reader-fullscreen-panel{position:fixed!important;inset:0;z-index:30;width:100vw;max-width:none!important;height:100dvh;margin:0!important;padding:10px max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left))!important;border:0!important;border-radius:0!important;overflow-y:auto!important;background:#f0f2f6!important;box-shadow:none!important}
+.reader-fullscreen-panel>.section-title,.reader-fullscreen-panel>input,.reader-fullscreen-panel>.primary,.reader-fullscreen-panel>.file-row,.reader-fullscreen-panel>.alert{display:none!important}
+.reader-fullscreen-panel .reader-toolbar{position:sticky;top:0;z-index:2;background:#f0f2f6;padding:8px 0;margin:0 0 8px}
+.reader-fullscreen-panel .reader-page{width:100%;max-height:none;height:calc(100dvh - 165px);min-height:240px;padding:8px;overflow:auto;border-radius:8px;background:#dfe3ea}
+.reader-fullscreen-panel .reader-page canvas{max-width:100%;height:auto}
+.reader-fullscreen-panel .reader-search{margin:8px 0}
+.reader-fullscreen-panel .bookmark-list,.reader-fullscreen-panel .convert-from-reader{display:none}
+@media(max-width:620px){.reader-fullscreen-panel{padding-top:max(6px,env(safe-area-inset-top))!important}.reader-fullscreen-panel .reader-toolbar{gap:5px}.reader-fullscreen-panel .reader-page{height:calc(100dvh - 155px);padding:4px}}
