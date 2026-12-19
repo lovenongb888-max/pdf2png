@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
@@ -34,6 +34,15 @@ await copyFile(templatePath, activityPath);
 // Android APK launcher resources (separate from the website/PWA icons).
 // Provide a vector fallback for Android 5-7 and adaptive icons for Android 8+.
 const resDir = 'android/app/src/main/res';
+ // Capacitor sync generates density-specific default PNGs. Remove those files so
+ // Android resolves our custom anydpi vector/adaptive launcher resources instead.
+ const resourceDirs = await readdir(resDir, { withFileTypes: true });
+ for (const entry of resourceDirs) {
+   if (entry.isDirectory() && /^mipmap-(ldpi|mdpi|hdpi|xhdpi|xxhdpi|xxxhdpi)(-v\\d+)?$/.test(entry.name)) {
+     await rm(`${resDir}/${entry.name}`, { recursive: true, force: true });
+   }
+ }
+
 await mkdir(`${resDir}/drawable`, { recursive: true });
 await mkdir(`${resDir}/mipmap-anydpi`, { recursive: true });
 await mkdir(`${resDir}/mipmap-anydpi-v26`, { recursive: true });
