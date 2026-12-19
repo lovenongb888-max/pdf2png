@@ -68,6 +68,10 @@ const foreground = `<?xml version="1.0" encoding="utf-8"?>
         android:pathData="M80,79 L96,79 M90,73 L97,79 L90,85"/>
 </vector>`;
 await writeFile(`${resDir}/drawable/ic_launcher_foreground.xml`, foreground);
+ // Capacitor also emits a density-qualified v24 foreground resource. Android
+ // prefers it over drawable/ on API 24+, so overwrite it with our custom artwork.
+ await mkdir(`${resDir}/drawable-anydpi-v24`, { recursive: true });
+ await writeFile(`${resDir}/drawable-anydpi-v24/ic_launcher_foreground.xml`, foreground);
 await writeFile(`${resDir}/values/ic_launcher_background.xml`,
   `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">${background}</color></resources>`);
 
