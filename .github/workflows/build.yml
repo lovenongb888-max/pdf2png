@@ -48,8 +48,9 @@ jobs:
         run: |
           rm -rf android
           npx cap add android
-          node scripts/prepare-android.mjs
           npx cap sync android
+          # Apply custom launcher resources after Capacitor sync, which otherwise restores its default icon.
+          node scripts/prepare-android.mjs
       - name: Build debug APK (retry Maven Central rate limits)
         run: |
           cd android
