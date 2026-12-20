@@ -21,7 +21,9 @@
     "lucide-react": "^0.468.0",
     "jose": "^5.9.6",
     "@capacitor/core": "^7.4.3",
-    "@capacitor/android": "^7.4.3"
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/filesystem": "^7.1.5",
+    "@capacitor/share": "^7.0.2"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
