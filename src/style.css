@@ -106,3 +106,5 @@ footer .developer-credit {
 .reader-page canvas{display:block;max-width:none!important;width:auto;height:auto;flex:none;margin:0 auto}
 .reader-fullscreen-panel .reader-page{display:block;overflow:auto;max-width:100%;}
 .reader-fullscreen-panel .reader-page canvas{max-width:none!important;width:auto;height:auto;margin:0 auto}
+
+.preview-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.preview-actions .download{white-space:nowrap}@media(max-width:620px){.preview-actions{width:100%;justify-content:stretch}.preview-actions .download{flex:1;justify-content:center}}
